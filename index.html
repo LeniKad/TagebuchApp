@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tagebuch - Vorfälle Dokumentieren</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Mein Tagebuch</h1>
+            <p>Vorfälle sicher und lokal dokumentieren</p>
+        </header>
+
+        <main>
+            <section class="glass-panel form-section">
+                <h2>Neuer Eintrag</h2>
+                <form id="diary-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Datum</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pause">Zeitpunkt / Pause</label>
+                            <select id="pause">
+                                <option value="keine">Keine Pause (Manuelle Zeit)</option>
+                                <option value="1. Pause">1. Pause</option>
+                                <option value="2. Pause">2. Pause</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Uhrzeit</label>
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Ort (z.B. Schulhof)</label>
+                        <input type="text" id="location" placeholder="Wo ist es passiert?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="involved">Beteiligte Personen</label>
+                        <input type="text" id="involved" placeholder="Wer war noch dabei?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="witnesses">Zeugen</label>
+                        <input type="text" id="witnesses" placeholder="Gab es Zeugen?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Beschreibung des Vorfalls</label>
+                        <div class="textarea-wrapper">
+                            <textarea id="description" rows="5" placeholder="Was genau ist passiert?" required></textarea>
+                            <button type="button" id="mic-btn" title="Diktieren">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attachment">Beweisfoto / PDF anhängen (Optional)</label>
+                        <input type="file" id="attachment" accept="image/*,application/pdf">
+                        <div id="attachment-preview" class="attachment-preview"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Eintrag speichern</button>
+                </form>
+            </section>
+
+            <section class="entries-section">
+                <div class="entries-header-row">
+                    <div class="entries-header-left">
+                        <h2>Bisherige Einträge</h2>
+                    </div>
+                    <div class="entries-header-right">
+                        <button id="sort-btn" class="btn-secondary" title="Sortierung ändern">⬇️ Neueste zuerst</button>
+                        <button id="backup-export-btn" class="btn-secondary" title="Alle Einträge als Datei speichern">💾 Backup speichern</button>
+                        <button id="backup-import-btn" class="btn-secondary" title="Einträge aus einer Datei laden">📂 Backup laden</button>
+                        <input type="file" id="backup-file-input" accept=".json" style="display: none;">
+                        <button id="print-btn" class="btn-secondary">🖨️ Als PDF / Drucken</button>
+                    </div>
+                </div>
+                <div id="entries-list" class="entries-list">
+                    <!-- Entries will be injected here by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
